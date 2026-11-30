@@ -18,13 +18,13 @@ Inferencia Causal · ITAM · Noviembre de 2026
 
 ## Resumen
 
-¿Cambió el número de siniestros viales registrados cuando comenzó un narcoataque en un municipio? Para 77 pares municipio–inicio en México entre 2019 y 2025, se compara el cambio de los días 0 y 1 respecto a los días -28 a -8 con el de controles emparejados en las mismas fechas. Los registros disminuyeron más entre los tratados. La diferencia estimada fue de -0,348 siniestros por municipio y día (intervalo de confianza del 95 % [-0,834; 0,139], $p=0{,}155$, con agrupación por estado y fecha de inicio). El intervalo admite tanto una reducción como un aumento. Además, los grupos ya diferían en los días previos, lo que limita la atribución al ataque.
+¿Cambió el número de siniestros viales registrados cuando comenzó un narcoataque en un municipio? Para 77 pares municipio–inicio en México entre 2019 y 2025, se compara el cambio de los días 0 y 1 respecto a los días -28 a -8 con el de controles emparejados en las mismas fechas. Los registros disminuyeron más entre los tratados. La diferencia estimada fue de -0,348 siniestros por municipio y día (intervalo de confianza del 95 % [-0,834; 0,139], $p=0{,}155$, con agrupación por estado y fecha de inicio). La diferencia no es estadísticamente significativa al 5 %. Los grupos ya diferían en los días previos, lo que limita la atribución al ataque.
 
 ## 1. Contexto y motivación
 
 Un bloqueo o la suspensión del transporte pueden reducir el número de viajes. Los desvíos y los cambios en la forma de conducir también pueden alterar el número de siniestros. En febrero de 2024, por ejemplo, la violencia contra transportistas interrumpió el servicio público en Chilpancingo (Amapola Periodismo, 2024). Para estudiar qué ocurre con los siniestros se utiliza la Estadística de Accidentes de Tránsito Terrestre en Zonas Urbanas y Suburbanas (ATUS), del Instituto Nacional de Estadística y Geografía (INEGI, 2026a). ATUS cubre vías no federales. Sus cifras dependen tanto de los hechos ocurridos como de su registro.
 
-El objetivo es estimar el efecto promedio del tratamiento entre los tratados (ATT, por sus siglas en inglés). Para cada municipio con un inicio local documentado, interesa cuánto difieren sus registros de los que habría tenido en las mismas fechas sin el ataque. Cada par municipio–inicio recibe el mismo peso. El contraste principal abarca el día del inicio y el siguiente. Como el día 0 puede incluir horas anteriores al ataque, se trata de dos días naturales. Para examinar la duración del cambio se estudian también los días 2 a 6 y 7 a 13.
+El objetivo es estimar el efecto promedio del tratamiento entre los tratados (ATT, por sus siglas en inglés). Para cada municipio con un inicio local documentado, interesa cuánto difieren sus registros de los que habría tenido en las mismas fechas sin el ataque. Cada par municipio–inicio recibe el mismo peso. El contraste principal abarca el día del inicio y el siguiente. Como el día 0 puede incluir horas anteriores al ataque, se trata de dos días naturales. La diferencia estimada para esos dos días es negativa y no es estadísticamente significativa al 5 %. Para examinar la duración del cambio se estudian también los días 2 a 6 y 7 a 13.
 
 Bauernschuster y Rekers (2022) encontraron menos accidentes durante operativos alemanes de velocidad de un día y poca evidencia de que el descenso persistiera. Aunque el mecanismo difiere, ese antecedente motiva separar el cambio inmediato de su duración. En México, Dell (2015) documentó desplazamientos de rutas del narcotráfico y de la violencia. Si un ataque también altera la circulación en los municipios de control, la comparación pierde parte de su valor causal.
 
@@ -117,9 +117,11 @@ El modelo principal $M_0$ da el mismo peso a cada tratado. Si se cumplen los sup
 
 ### Identificación y sesgo.
 
-Al restar la base a cada par se eliminan diferencias de nivel constantes. Al restar después el cambio de los controles se descuenta la variación común a cada fecha. La interpretación causal exige que, sin el ataque, los registros de ambos grupos hubieran evolucionado en paralelo. También exige que el ataque no se anticipara en la base, que las exposiciones más antiguas ya no influyeran y que la violencia no afectara a los controles.
+Una comparación de niveles tras el inicio mezcla el efecto con la brecha que habría existido sin ataque. Restar la base de cada par elimina las diferencias de nivel constantes. Restar el cambio de los controles descuenta la variación común a cada fecha. Si los cambios medios sin ataque difieren entre los grupos, esa diferencia permanece como sesgo de selección.
 
-El emparejamiento acerca a los grupos en características observadas. Las diferencias previas y el placebo permiten detectar problemas con la comparación, aunque ningún resultado de esas pruebas demuestra paralelismo (Roth, 2022). Además, los episodios pueden repetirse, de modo que el tratamiento se define por su inicio local y puede ocurrir más de una vez en un municipio (Dube et al., 2025).
+**Supuestos no comprobables directamente.** Las **tendencias paralelas** requieren el mismo cambio medio sin ataque en ambos grupos. La **ausencia de anticipación** exige que el ataque no altere la base. La **ausencia de arrastre** exige que las exposiciones anteriores ya no influyan. La **ausencia de derrames** exige que la violencia no afecte el resultado de los controles.
+
+El emparejamiento acerca a los grupos en características observadas. Las diferencias previas y el placebo son diagnósticos observables de comparabilidad (Roth, 2022). El tratamiento se define por su inicio local y puede repetirse en un municipio (Dube et al., 2025).
 
 ### 3.1. Incertidumbre y selección posterior
 
@@ -133,7 +135,7 @@ Para estudiar la duración se conserva la muestra principal. Una segunda muestra
 
 ### Siniestros registrados en los días 0 y 1.
 
-Entre la base y los días 0 y 1, la media ponderada de siniestros registrados pasó de 2,050 a 1,656 entre los tratados y de 2,094 a 2,048 entre sus controles. Con las medias sin redondear, la diferencia de cambios es de -0,348 siniestros registrados por municipio y día. El intervalo de confianza (IC) del 95 % por estado y fecha de inicio va de -0,834 a 0,139 ($p=0{,}155$). Los datos son compatibles tanto con una reducción como con un aumento.
+Entre la base y los días 0 y 1, la media ponderada de siniestros registrados pasó de 2,050 a 1,656 entre los tratados y de 2,094 a 2,048 entre sus controles. Con las medias sin redondear, la diferencia de cambios es de -0,348 siniestros registrados por municipio y día. El intervalo de confianza (IC) del 95 % por estado y fecha de inicio va de -0,834 a 0,139 ($p=0{,}155$). La diferencia no es estadísticamente significativa al 5 %. Los datos son compatibles tanto con una reducción como con un aumento.
 
 Con agrupación solo por estado, el intervalo es más estrecho, de -0,635 a -0,060. La estimación puntual equivale a -0,094 desviaciones estándar del conteo diario previo de los tratados. El efecto mínimo detectable (MDE, por sus siglas en inglés) es de 0,690 siniestros por municipio y día con potencia del 80 % en una prueba bilateral al 5 %. Los ajustes progresivos apenas cambian la estimación puntual (cuadro 2). El cuadro B1 presenta los demás tramos.
 
@@ -184,7 +186,7 @@ El calendario puede alterar la circulación (Cámara de Diputados, 2025; Secreta
 
 ## 5. Conclusión y validez externa
 
-En los 77 pares municipio–inicio documentados en México entre 2019 y 2025, el conteo diario de siniestros registrados disminuyó más entre los tratados que entre sus controles durante el día del inicio y el siguiente. La diferencia estimada es de -0,348 siniestros por municipio y día (IC del 95 % [-0,834; 0,139], $p=0{,}155$, por estado y fecha de inicio). El intervalo admite desde una reducción de 0,834 hasta un aumento de 0,139. Los tramos de los días 2 a 6 y 7 a 13 tampoco permiten precisar cuánto duró el cambio.
+En los 77 pares municipio–inicio documentados en México entre 2019 y 2025, el conteo diario de siniestros registrados disminuyó más entre los tratados que entre sus controles durante el día del inicio y el siguiente. La diferencia estimada es de -0,348 siniestros por municipio y día (IC del 95 % [-0,834; 0,139], $p=0{,}155$, por estado y fecha de inicio). La diferencia no es estadísticamente significativa al 5 %. El intervalo admite desde una reducción de 0,834 hasta un aumento de 0,139. Los tramos de los días 2 a 6 y 7 a 13 tampoco permiten precisar cuánto duró el cambio.
 
 Los grupos ya diferían antes del inicio y la precisión depende de cómo se agrupan los errores. Por ello, la comparación no basta para atribuir la diferencia al narcoataque. La cobertura desigual del catálogo limita la extrapolación a otros episodios. ATUS registra hechos en vías no federales y carece de un denominador de viajes. Para distinguir un cambio en la seguridad vial de uno en la circulación o en la captación harían falta, además, datos de movilidad y de atención de emergencias.
 
