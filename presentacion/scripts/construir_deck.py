@@ -180,7 +180,7 @@ add("matching", "Estrategia empírica", "Cómo elegimos los controles para compa
   <div class="match-arrow" aria-hidden="true"></div>
   <div class="match-pool">
     <h3>Candidatos elegibles</h3>
-    <p>Estados ajenos al episodio, con cobertura y sin exposición documentada en la ventana previa.</p>
+    <p>Municipios con cobertura y sin exposición documentada en la ventana previa, en estados sin inicio local en esa fecha.</p>
     <p>Accidentes previos, población, empleo y autos comparables.</p>
     <p class="match-support">≥10 candidatos · ≥5 estados</p>
   </div>
@@ -198,7 +198,7 @@ add("matching", "Estrategia empírica", "Cómo elegimos los controles para compa
     </div>
   </div>
 </div>""",
-"""El contrafactual es cómo habría cambiado el resultado del tratado sin el ataque. Para aproximarlo, busco controles en estados ajenos al episodio. Exijo cobertura en tres meses completos previos, estabilidad territorial y ausencia de exposición documentada desde el Día menos 49. Aplico márgenes de la mitad al doble en accidentes previos, población, empleo y autos. El mínimo es de diez candidatos de al menos cinco estados. Uno a muchos usa todos los elegibles y reparte el peso. Uno a uno elige al más cercano por población, empleo y autos. Después, diferencias en diferencias compara los cambios en las mismas fechas. Queremos estimar el efecto promedio de los pares tratados incluidos, con igual peso por par.""",
+"""El contrafactual es cómo habría cambiado el resultado del tratado sin el ataque. Para aproximarlo, busco controles en estados sin inicio local en esa fecha. Exijo cobertura en tres meses completos previos, estabilidad territorial y ausencia de exposición documentada desde el Día menos 49. Aplico márgenes de la mitad al doble en accidentes previos, población, empleo y autos. El mínimo es de diez candidatos de al menos cinco estados. Uno a muchos usa todos los elegibles y reparte el peso. Uno a uno elige al más cercano por población, empleo y autos. Después, diferencias en diferencias compara los cambios en las mismas fechas. Queremos estimar el efecto promedio de los pares tratados incluidos, con igual peso por par.""",
 "Todos los tramos usan la misma base previa.", "Reporte, §3 y apéndice A. Covariables disponibles con medición anterior a t−28.")
 
 add("base", "Estrategia empírica", "La base reúne 21 días, del −28 al −8", 50, f"""
